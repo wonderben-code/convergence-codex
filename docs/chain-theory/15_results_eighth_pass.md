@@ -1,7 +1,9 @@
-# Results — eighth pass: path A, L9's signature by KO-dimension
+# Results — eighth pass: paths A and E (L9's signature by KO-dimension; L18's real form)
 
-**Date:** 26 December 2026. The seventh pass listed six solve paths (A–F). This pass attempts path A.
-- Script: `scripts/chain_theory/l9_signature_ko_dimension.py` (exact symbolic arithmetic).
+**Date:** 26 December 2026. The seventh pass listed six solve paths (A–F). This pass attempts paths A
+(§§1–5) and E (§6).
+- Scripts: `scripts/chain_theory/l9_signature_ko_dimension.py` and
+  `l18c_real_forms_gauge_groups.py` (exact symbolic arithmetic).
 - No Lean in this pass, and no grade changes.
 
 ## 1 · What was attempted
@@ -104,6 +106,56 @@ first-order condition, and it is what generates σ. So the setting that selects 
 signature here is compatible with the one the Higgs chain already uses. This is an observation about
 consistency, not a derivation of the premise.
 
+## 6 · Path E: the gauge group each real form gives
+
+**L18's residue.** The sixth pass scoped L18 to four items. One of them is a choice: the left summand
+of M₄ ⊕ M₄ is taken in its quaternionic real form M₂(ℍ). Chamseddine–Connes (2008) take this as a
+hypothesis, and the Tree's own `realForm_not_determined` says the complexification cannot fix it.
+Path E asks what the other candidates would give instead.
+
+**The computation** (`l18c_real_forms_gauge_groups.py`). For each real form of M₄(ℂ), and each grading
+that is an element of that form, it computes the even part, its unitary Lie algebra (the gauge
+algebra), that algebra's centre (the U(1) factors) and its semisimple part, and whether the
+semisimple part acts as an irreducible doublet on each two-dimensional half.
+
+| Real form | Grading | Even part | Gauge algebra | U(1) factors | Semisimple part | Doublet on each half |
+|---|---|---|---|---|---|---|
+| M₂(ℍ) | (2,2) | ℍ ⊕ ℍ | su(2) ⊕ su(2), dim 6 | **0** | dim 6 | **yes** |
+| M₂(ℍ) | (1,3) | — | this grading is not in the form | | | |
+| M₄(ℂ) | (2,2) | M₂(ℂ) ⊕ M₂(ℂ) | u(2) ⊕ u(2), dim 8 | **2** | dim 6 | yes |
+| M₄(ℂ) | (1,3) | ℂ ⊕ M₃(ℂ) | u(1) ⊕ u(3), dim 10 | 2 | dim 8 | no two-dimensional halves |
+| M₄(ℝ) | (2,2) | M₂(ℝ) ⊕ M₂(ℝ) | so(2) ⊕ so(2), dim 2 | 2 | **0** | no |
+| M₄(ℝ) | (1,3) | ℝ ⊕ M₃(ℝ) | so(3), dim 3 | 0 | dim 3 | no two-dimensional halves |
+
+Control: the ungraded unitary algebras have dimensions 10, 16 and 6 (sp(2), u(4), so(4)), as they
+must.
+
+**What it shows.**
+1. **The real form M₄(ℝ) is excluded by observation.** With the (2,2) grading its gauge algebra is
+   abelian: there is no SU(2) at all, so no weak isospin. With the (1,3) grading there is an so(3),
+   but no doublets.
+2. **The quaternionic form is the only one that gives exactly SU(2) × SU(2).** Six generators, no
+   U(1) factor, and a doublet on each half: right and left isospin, as the Tree's L11 uses them.
+3. **In the quaternionic form the grading is not a choice.** A (1,3) grading is not an element of
+   M₂(ℍ), so (2,2) is the only non-trivial one tested that the form admits. This agrees with
+   Chamseddine–Connes's Prop. 3.2.
+4. **The complex form contains the same SU(2) × SU(2), with two additional U(1) factors.**
+
+**What it does not show.**
+- **It does not exclude the complex form outright.** M₄(ℂ) with the (2,2) grading has the right
+  non-abelian part. What distinguishes it is two extra abelian gauge fields. Whether observation
+  excludes those depends on their couplings and masses, which this computation does not address.
+  So "weak isospin is SU(2)" selects ℍ over ℝ, and "no further U(1) gauge fields from this summand"
+  selects ℍ over ℂ. The second is a stronger and less direct observational statement than the first.
+- Only gradings by diagonal elements of multiplicity (2,2) and (1,3) were tested.
+- It does not derive the real form. It classifies what each candidate would give.
+
+**What it means for the Tree.** L18 stays PARTIAL. Its real-form item can be filed as *The Forced and
+the Chosen* files such items: a fork with coherent alternatives, fixed by matching observation. The
+alternatives are now computed: the real form gives no weak force of the observed kind, and the
+complex form gives the observed one plus two more abelian fields. Proposed for the founder's ruling,
+not enacted here.
+
 ## Status of the solve paths
 
 | | Path | Status |
@@ -112,7 +164,7 @@ consistency, not a derivation of the premise.
 | B | joint (m_H, m_t) fit with three-generation neutrino Yukawas | not attempted |
 | C | Busch's theorem in Lean | not attempted |
 | D | degree-3 invariants in Lean | not attempted |
-| E | the gauge group of each real form | not attempted |
+| E | the gauge group of each real form | **attempted, this pass:** ℍ is the only form giving exactly SU(2) × SU(2); ℝ gives no SU(2); ℂ gives two extra U(1)s and is not excluded outright |
 | F | the read cap through the vacuum | not attempted |
 
 The scoreboard is unchanged: 6 · 13 · 3 · 2.
