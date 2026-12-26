@@ -90,9 +90,12 @@ The theorem is proved for matrices over any finite index type, so in every finit
 | seventh pass, commutant of the matchings (Lean) | the Born square as the weight on the GNS vector | reading that weight as a probability |
 | this pass, Busch's theorem (Lean) | the trace rule tr(ρE), ρ unique, in every finite dimension | probabilities assigned to effects additively |
 
-A proposed rewording of assumptions-ledger entry 59, for the founder's ruling and not enacted here:
-*the Born rule follows from one premise, that probabilities are assigned to effects additively; the
-form tr(ρE) is then a machine-checked theorem.* This bears on pending ruling (b) and does not decide
+A proposed rewording of the Born-rule part of assumptions-ledger entry 59, for the founder's ruling
+and not enacted here: *in every finite dimension the trace form of the Born rule follows from one
+premise, that probabilities are assigned to effects additively: they are then tr(ρE) for a unique
+density matrix ρ, and that is a machine-checked theorem. Which ρ the Tree's lineages build is not
+derived by it.* Entry 59 also cites Wigner's theorem; nothing in this pass proves it, so it stays
+cited. This bears on the pending ruling on narrowing entry 59 (seventh pass, §2) and does not decide
 it.
 
 ## 5 · Path D: what was attempted
@@ -138,9 +141,10 @@ which the six are independent.
 
 ## 7 · What it shows, and what it does not
 
-**What it shows.** What every matching fixes is now machine-checked at orders one, two and three:
-the trace, the two pairings built from it, and the six trace monomials. At each of these orders the
-invariants are exactly the products of traces of words, as the First Fundamental Theorem says.
+**What it shows.** What every matching fixes is now machine-checked at orders one and two, and at
+order three for n ≥ 3: the trace, the two pairings built from it, and the six trace monomials. At
+each of these the invariants are exactly the linear combinations of products of traces of words, as
+the First Fundamental Theorem says.
 
 **What it does not show.**
 - **Orders four and higher remain cited.** The method extends in principle, with k! monomials and
@@ -158,10 +162,11 @@ invariants are exactly the products of traces of words, as the First Fundamental
 
 ## 8 · What it means for the Tree (path D)
 
-**L7 stays POSTULATE**, pending the founder's ruling (a) on POSTULATE → PARTIAL. The residue named
-by the seventh pass was two items: the knowledge clause as a premise, and the higher orders cited.
+**L7 stays POSTULATE**, pending the founder's ruling on POSTULATE → PARTIAL (seventh pass, §1). The
+residue named by the seventh pass was two items: the knowledge clause as a premise, and the higher
+orders cited.
 The second item is now narrower: order three is proved for n ≥ 3, and what remains cited is order
-three at n = 2 and every order from four up. This strengthens the case put to ruling (a) and does
+three at n = 2 and every order from four up. This strengthens the case for that move and does
 not decide it.
 
 ## 9 · Verification record
@@ -193,7 +198,7 @@ here, apart from the n = 2 relation, which is proved.
 | A | L9's signature by KO-dimension | attempted, eighth pass: Lorentzian is the only signature reaching total 0; conditional on a Majorana–Weyl premise |
 | B | joint (m_H, m_t) fit with three-generation neutrino Yukawas | not attempted |
 | C | Busch's theorem in Lean | **done, this pass:** proved in every finite dimension, with uniqueness of ρ; premise: additivity on effects |
-| D | degree-3 invariants in Lean | **done, this pass:** proved for every n ≥ 3, with independence; n = 2 at order three and all orders ≥ 4 remain cited |
+| D | degree-3 invariants in Lean | **degree 3 done for n ≥ 3, this pass,** with independence; n = 2 at order three and all orders ≥ 4 remain cited; scoping a general Schur–Weyl / First Fundamental Theorem formalisation is not started |
 | E | the gauge group of each real form | attempted, eighth pass: ℍ is the only form giving exactly SU(2) × SU(2); ℂ is not excluded outright |
 | F | the read cap through the vacuum | not attempted |
 

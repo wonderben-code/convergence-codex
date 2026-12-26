@@ -583,7 +583,9 @@ lemma functional_conjTranspose (X : Matrix ι ι ℂ) :
 noncomputable def density : Matrix ι ι ℂ :=
   of fun i j => hv.functional (single j i 1)
 
-/-- Every linear functional on matrices is a trace against a matrix. -/
+/-- The functional is the trace against the density matrix: `tr (ρ * X) = functional X`.
+This is the instance, for this functional, of the general fact that every linear functional on
+matrices is a trace against a matrix. -/
 lemma trace_density_mul (X : Matrix ι ι ℂ) : (hv.density * X).trace = hv.functional X := by
   have hX : hv.functional X = ∑ i, ∑ j, X i j * hv.functional (single i j 1) := by
     conv_lhs => rw [matrix_eq_sum_single X]
