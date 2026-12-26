@@ -16,11 +16,13 @@ T([A,X],Y,Z) + T(X,[A,Y],Z) + T(X,Y,[A,Z]) = 0, is a linear combination of the s
 one for each permutation of three letters. `trace_monomials_independent` shows that for n ≥ 3 the
 six are linearly independent, so the coefficients are unique. `trace_monomials_dependent_two` shows
 the bound is sharp for that: at n = 2 the six satisfy one linear relation. The classification itself
-at n = 2 (that the six still span) is not proved here; it remains cited.
+at n = 2 (that the six still span) is not proved here; it is proved in `L7DegreeThreeAtTwo`
+(`invariant_trilinear_classification_two`).
 
 So what every matching fixes is machine-checked at orders one, two and three: the trace, and the
 products of traces of words built from it. This is the First Fundamental Theorem for matrices at
-degree three. The general degree remains cited.
+degree three. The general degree k is proved for k ≤ n in `L7DegreeFourInvariants`
+(`invariant_multilinear_classification`); for k ≥ 4 the case n < k remains cited.
 
 The proof works on matrix units, as in the bilinear file.
 1. Invariance under A = E_pq gives one linear relation among the values
